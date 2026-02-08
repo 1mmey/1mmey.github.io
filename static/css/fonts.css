@@ -1,0 +1,13 @@
+body {
+  font-family: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", Arial, sans-serif;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", "Lucida Console", Monaco,
+    Consolas, monospace;
+  font-size: 85%;
+}
