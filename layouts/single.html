@@ -1,0 +1,32 @@
+{{ partial "header.html" . }}
+{{ $toc := .TableOfContents }}
+{{ $hasToc := ne $toc "<nav id=\"TableOfContents\"></nav>" }}
+
+<div class="post-layout{{ if $hasToc }} has-toc{{ end }}">
+  <article class="post-main">
+    <div class="article-meta">
+      <h1><span class="title">{{ .Title | markdownify }}</span></h1>
+      {{ with .Params.author }}<h2 class="author">{{ . }}</h2>{{ end }}
+      {{ with .Date }}<h2 class="date">{{ .Format "2006/01/02" }}</h2>{{ end }}
+    </div>
+
+    <main>
+      {{ if $hasToc }}
+      <details class="post-toc-mobile" aria-label="文章目录">
+        <summary>目录</summary>
+        {{ $toc }}
+      </details>
+      {{ end }}
+      {{ .Content }}
+    </main>
+  </article>
+
+  {{ if $hasToc }}
+  <aside class="post-toc-desktop" aria-label="文章目录">
+    <div class="toc-title">目录</div>
+    {{ $toc }}
+  </aside>
+  {{ end }}
+</div>
+
+{{ partial "footer.html" . }}

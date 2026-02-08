@@ -21,6 +21,11 @@ disableKinds = ["RSS"]
   [markup.highlight]
     noClasses = false
 
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
 [params]
   description = "CTF / Reverse / LLM Notes"
   footer = "&copy; [1mmey](https://github.com/1mmey) {Year}"
