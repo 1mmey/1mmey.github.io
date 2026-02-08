@@ -1,0 +1,31 @@
+baseURL = "https://1mmey.github.io/"
+languageCode = "zh-cn"
+title = "1mmey 的博客"
+theme = "xmin"
+enableRobotsTXT = true
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
+
+[params]
+  description = "一个使用 Hugo 构建的个人博客。"
+  footer = "&copy; [1mmey](https://github.com/1mmey) {Year}"
+
+[permalinks]
+  post = "/post/:slug/"
+
+[[menu.main]]
+  name = "首页"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "关于"
+  url = "/about/"
+  weight = 2
+
+[[menu.main]]
+  name = "RSS"
+  url = "/index.xml"
+  weight = 3
