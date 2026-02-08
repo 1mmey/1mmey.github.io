@@ -3,17 +3,27 @@ languageCode = "zh-cn"
 title = "1mmey 的博客"
 theme = "xmin"
 enableRobotsTXT = true
+hasCJKLanguage = true
+disableKinds = ["RSS"]
 
-[caches]
-  [caches.images]
-    dir = ":cacheDir/images"
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+  [markup.highlight]
+    noClasses = false
 
 [params]
-  description = "一个使用 Hugo 构建的个人博客。"
+  description = "CTF / Reverse / LLM Notes"
   footer = "&copy; [1mmey](https://github.com/1mmey) {Year}"
-
-[permalinks]
-  post = "/post/:slug/"
 
 [[menu.main]]
   name = "首页"
@@ -26,6 +36,11 @@ enableRobotsTXT = true
   weight = 2
 
 [[menu.main]]
-  name = "RSS"
-  url = "/index.xml"
+  name = "标签"
+  url = "/tags/"
   weight = 3
+
+[[menu.main]]
+  name = "分类"
+  url = "/categories/"
+  weight = 4
