@@ -9,16 +9,16 @@ tags:
   - PyTorch
   - Transformer
 language: '中文'
-# heroImage: { src: './thumbnail.jpg', color: '#D58388' }
+
 ---
 
 # 模型代码解读
 
 ## 模型结构图
 
-![image.png](../assets/minimind-code/image.png)
+![image.png](assets/minimind-code/image.png)
 
-![image.png](../assets/minimind-code/image%201.png)
+![image1.png](assets/minimind-code/image%201.png)
 
 Dense模型和Moe模型：
 
@@ -149,7 +149,7 @@ Transformer模型天生不理解词语的顺序。以下参数帮助模型理解
 
 这是MiniMind模型一个非常强大的特性。想象一下，你有一个非常复杂的问题，与其让一个“通才”专家来解决，不如请一个由多位“专才”组成的团队来解决。这就是MoE的核心思想。
 
-![image.png](../assets/minimind-code/image%202.png)
+![image.png](assets/minimind-code/image%202.png)
 
 - use_moe: bool = False：这是开启或关闭MoE功能的总开关。
 - n_routed_experts: int = 4：设定在MoE层中，总共有多少个“专家”（独立的神经网络模块）可供选择。

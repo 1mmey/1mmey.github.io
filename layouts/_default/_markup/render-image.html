@@ -1,0 +1,7 @@
+{{- $src := .Destination -}}
+{{- if and .Page (eq .Page.Section "post") (findRE `^(?:\.\./)?/?assets/` $src) -}}
+  {{- $clean := replaceRE `^(?:\.\./)?/?` "" $src -}}
+  {{- $src = printf "post/%s" $clean | relURL -}}
+{{- end -}}
+{{- $src = replace $src " " "%20" -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>

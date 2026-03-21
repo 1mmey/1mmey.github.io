@@ -17,7 +17,7 @@ language: '中文'
 
 ## 1.set set what
 
-![1](../assets/TSCTF-J2024-Immey's-write-up/1.png)
+![1](/assets/TSCTF-J2024-Immey's-write-up/1.png)
 F12 修改进度条的最大值为出题人QQ号即可获得flag
 （做个签到就跑)
 
@@ -47,14 +47,14 @@ print(new)
 ```
 
 后放入CyberChef即可得到flag
-![Pasted image 20240922150722](../assets/TSCTF-J2024-Immey's-write-up/2.png)
+![Pasted image 20240922150722](/assets/TSCTF-J2024-Immey's-write-up/2.png)
 
 ## 2.iPlayPython
 
 先用pydumpck反编译exe文件
 随后发现文件夹里没有py文件（一开始以为是出bug了，没想到是只能反汇编）遂改用反编译pyc文件
 补全pyc文件头后用pycdc发现反编译不完全
-![Pasted image 20240922151253](../assets/TSCTF-J2024-Immey's-write-up/3.png)
+![Pasted image 20240922151253](/assets/TSCTF-J2024-Immey's-write-up/3.png)
 于是上网查资料发现还能反汇编，编写反汇编脚本后得到汇编代码
 
 ```python
@@ -192,7 +192,7 @@ public class Program
 
 ```
 
-![Pasted image 20240922152648](../assets/TSCTF-J2024-Immey's-write-up/4.png)
+![Pasted image 20240922152648](/assets/TSCTF-J2024-Immey's-write-up/4.png)
 
 ## 4.iPlayApple
 
@@ -201,7 +201,7 @@ public class Program
 ## 5.iPlayCalc
 
 首先用die查壳，发现是upx魔改壳，于是用010editor打开发现是修改了标志位，把标志位修改回来便能够正常脱壳
-![Pasted image 20240922223619](../assets/TSCTF-J2024-Immey's-write-up/5.png)
+![Pasted image 20240922223619](/assets/TSCTF-J2024-Immey's-write-up/5.png)
 脱壳后用IDA打开，结合hint给出的提示“shellcode加载器”，开始着手分析shellcode的内容，将shellcode经过Base64解码后写入.bin文件
 
 ```python
@@ -211,7 +211,7 @@ with open("shellcode.bin", "wb") as binary_file:
     binary_file.write(binary_data)
 ```
 
-再把他使用IDA打开(一开始尝试好久都是空白，后面才知道是处理器类型的区别，涨知识了)得到伪代码![Pasted image 20240922224359](../assets/TSCTF-J2024-Immey's-write-up/6.png)
+再把他使用IDA打开(一开始尝试好久都是空白，后面才知道是处理器类型的区别，涨知识了)得到伪代码![Pasted image 20240922224359](/assets/TSCTF-J2024-Immey's-write-up/6.png)
 一眼找到有flag特征的伪代码，分析伪代码可以写出exp
 
 ```python
@@ -243,7 +243,7 @@ print("Flag:", flag)
 ## 7.iPlayBingo
 
 提取到wasm文件后，成功使用wabt将其处理成为了.c和.h文件，但是在编译成为IDA可分析的.o文件时报错了，并且前面的题还没做出来，遂放弃
-![Pasted image 20240922225233](../assets/TSCTF-J2024-Immey's-write-up/7.png)
+![Pasted image 20240922225233](/assets/TSCTF-J2024-Immey's-write-up/7.png)
 
 ## 8.iPlayMaze
 
