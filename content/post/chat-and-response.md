@@ -1,6 +1,6 @@
 ---
 title: 'ChatCompletion和ResponseAPI的区别'
-publishDate: 2026-03-22
+publishDate: 2026-03-22T00:00:00+08:00
 description: 'MiniMind是完全基于Pytorch库搭建的大模型，代码结构清晰易懂，于是想要学习一下模型和训练代码'
 categories:
   - AI
