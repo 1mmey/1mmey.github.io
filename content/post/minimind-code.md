@@ -1,4 +1,4 @@
----
+﻿---
 title: '浅看MiniMind模型代码'
 publishDate: 2025-11-09
 description: 'MiniMind是完全基于Pytorch库搭建的大模型，代码结构清晰易懂，于是想要学习一下模型和训练代码'
@@ -16,9 +16,9 @@ language: '中文'
 
 ## 模型结构图
 
-![image.png](image.png)
+![image.png](../assets/minimind-code/image.png)
 
-![image.png](image%201.png)
+![image.png](../assets/minimind-code/image%201.png)
 
 Dense模型和Moe模型：
 
@@ -149,7 +149,7 @@ Transformer模型天生不理解词语的顺序。以下参数帮助模型理解
 
 这是MiniMind模型一个非常强大的特性。想象一下，你有一个非常复杂的问题，与其让一个“通才”专家来解决，不如请一个由多位“专才”组成的团队来解决。这就是MoE的核心思想。
 
-![image.png](image%202.png)
+![image.png](../assets/minimind-code/image%202.png)
 
 - use_moe: bool = False：这是开启或关闭MoE功能的总开关。
 - n_routed_experts: int = 4：设定在MoE层中，总共有多少个“专家”（独立的神经网络模块）可供选择。
@@ -558,3 +558,4 @@ class MiniMindForCausalLM(PreTrainedModel, GenerationMixin):
 3. **前向传播**: 它的`forward`非常直接：
    - 首先调用`self.model`完成所有的Transformer计算，得到高级特征`h`。
    - 然后将`h`传递给`self.lm_head`，得到`logits`。`logits`向量中的每一个值，可以被理解为模型预测下一个词是词汇表中对应位置的那个词的“信心分数”。这个`logits`可以直接用来计算损失函数进行训练，或者通过Softmax转换成概率来进行文本生成。
+

@@ -1,4 +1,4 @@
----
+﻿---
 title: '0xGame 2024 Week1 Writeup'
 publishDate: 2024-10-17
 description: '0xGame 2024 Week1 Writeup'
@@ -83,3 +83,4 @@ for i in range(len(v6)):
 print(flag)
 #0xGame{b38ad4c8-733d-4f8f-93d4-17f1e79a8d68}
 ```
+

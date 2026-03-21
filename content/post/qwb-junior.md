@@ -1,4 +1,4 @@
----
+﻿---
 title: '强网杯青少赛2024 write up'
 publishDate: 2024-11-29
 description: '强网杯青少赛2024 write up'
@@ -16,7 +16,7 @@ language: '中文'
 
 先用DIE查壳，发现无壳后用IDA打开
 
-![image-20241124162724736](./image-20241124162724736.png)
+![image-20241124162724736](../assets/qwb-junior/image-20241124162724736.png)
 
 发现chacha20，是个对称密码，考虑直接patch输入密文
 
@@ -24,11 +24,11 @@ language: '中文'
 
 直接动调
 
-![image-20241124163722779](./image-20241124163722779.png)
+![image-20241124163722779](../assets/qwb-junior/image-20241124163722779.png)
 
 把密文patch输入
 
-![image-20241124163841867](./image-20241124163841867.png)
+![image-20241124163841867](../assets/qwb-junior/image-20241124163841867.png)
 
 得到flag
 
@@ -36,11 +36,11 @@ language: '中文'
 
 下载附件用Jadx打开
 
-![image-20241124164043910](./image-20241124164043910.png)
+![image-20241124164043910](../assets/qwb-junior/image-20241124164043910.png)
 
 发现关键函数在native-lib里，用IDA反编译解包的so文件，可以发现加密逻辑是先过RC4，再过DES，最后再过一个异或，看了一下没有魔改，可以先用cyberchef处理之后再最后异或
 
-![123a1ee32c37babb2342439410e29b6](./123a1ee32c37babb2342439410e29b6.png)
+![123a1ee32c37babb2342439410e29b6](../assets/qwb-junior/123a1ee32c37babb2342439410e29b6.png)
 
 ```python
 cipher1 = [0x59,0x15,0xc1,0x3f,0x40,0x9a,0x7a,0xe7,0xa6,0x8b,0xb6,0xe3,0xee,0x0d,0x19,0x6d,0xb7,0x6d,0xca,0xe6,0xda,0x5f,0x0d,0x4b,0xd6,0x0a,0xb2,0xde,0xad,0xaa,0x95,0xeb,0x85,0xb7,0x77,0xc3,0x10,0xbb,0xcf,0xce,0xf7,0xd2,0x22,0xc9,0xc4,0xf9,0xfc,0xfb,0xab,0x32,0xea,0x31,0x81,0x55,0xaf,0x79,0x52,0x8e,0x80,0xaf,0xc3,0x18,0x60,0x50,0xf1,0xd8,0x40,0xbb,0xfc,0x1b,0x89,0xa6]
@@ -51,4 +51,5 @@ for i in range(len(cipher2)):
 print(flag) 
 #flag{b92d40df-840a-43a8-bdb4-5de79eca13f4}
 ```
+
 
